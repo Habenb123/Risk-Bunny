@@ -1,54 +1,165 @@
-# Risk Bunny // UPI Fraud Ring & Merchant Analytics
+# 🐰 Risk-Bunny
+### UPI Transaction Analytics, Fraud Monitoring & Merchant Chargeback Intelligence
 
-[![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-1.40%2B-FF4B4B.svg)](https://streamlit.io/)
-[![DuckDB](https://img.shields.io/badge/DuckDB-In--Memory%20OLAP-FFF000.svg)](https://duckdb.org/)
-[![Plotly](https://img.shields.io/badge/Plotly-Dark%20Visuals-3F4F75.svg)](https://plotly.com/)
+Risk-Bunny is an interactive transaction analytics platform designed to explore UPI transaction data, monitor suspicious transaction patterns, identify potential fraud rings, and analyze merchant chargeback trends.
 
-Unabridged enterprise-grade UPI transaction monitoring, fraud ring detection, and merchant chargeback analytics platform powered by **DuckDB** in-memory OLAP and **Risk Bunny**, an interactive LMM-driven AI Copilot.
+Built using Python, Streamlit, DuckDB, and Plotly, the platform combines analytical dashboards with an AI-powered copilot that allows users to explore transaction data using natural language.
 
----
+## 🚀 Key Features
 
-3A Directory Structure
+- **Transaction Analytics:** Explore UPI transaction records and analyze transaction patterns.
+- **Fraud Monitoring:** Investigate suspicious transaction activity and potential fraud patterns.
+- **Fraud Ring Analysis:** Explore relationships and patterns involving customers, merchants, and transactions.
+- **Merchant Chargeback Analytics:** Analyze chargeback trends and merchant-level transaction performance.
+- **Interactive Dashboards:** Visualize transaction insights through interactive charts and dashboards.
+- **AI-Powered Copilot:** Ask questions about transaction data using natural language.
+- **SQL Query Generation:** Convert natural-language questions into DuckDB SQL queries.
+- **Offline Fallback:** Includes a rule-based fallback mechanism when the Gemini AI service is unavailable.
 
-` logging & folder architecture
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core development |
+| Streamlit | Interactive web application |
+| DuckDB | In-memory analytical database |
+| Pandas | Data manipulation and analysis |
+| Plotly | Interactive visualizations |
+| PyArrow | Data processing |
+| Gemini API | AI-powered analytical copilot |
+| python-dotenv | Environment configuration |
+
+## 📊 Data Architecture
+
+The project uses a star-schema-style data structure to organize transaction and related information.
+
+**Dimension Tables**
+- `dim_customers.csv` – Customer information.
+- `dim_merchants.csv` – Merchant information.
+
+**Fact Tables**
+- `fact_transactions.csv` – UPI transaction records.
+- `fact_chargebacks.csv` – Merchant chargeback records.
+
+The processed datasets are loaded into DuckDB to support analytical queries and dashboard operations.
+
+## 🧠 AI Copilot
+
+Risk-Bunny includes an AI-powered analytical assistant that helps users interact with transaction data without manually writing SQL queries.
+
+**Workflow:**
+
+1. User submits a natural-language question.
+2. The AI component interprets the question.
+3. A corresponding DuckDB SQL query is generated.
+4. The query is executed against the analytical database.
+5. Results are returned for exploration.
+
+When Gemini is unavailable, the system uses a rule-based fallback mechanism.
+
+## 📁 Project Structure
+
 ```text
-.
-â””â”€â”€ agent/                         # Risk Bunny AI Copilot engine & logic+ â””â”€â”€ assets/                   # Agent visual assets & avatars+ â””â”€â”€ bunny.png
-+ â%0â%0â% __init__.py                # Package initialization+ â””â”€â”€ agent.py                   # DuckDB semantic SQL generator & fallback engine+ â%0â%0â% Agent.ipynb                # Agent experimentation and prompt evaluation
-
-â””â”€â”€ dashboard/                    # Interactive Streamlit applicationz+ â””â”€â”€ assets/                   # UI branding assets+ â%0â%0â% bunny.png
-+ â%0â%0â% app.py                     # Application entry point+ â%0â%0â% dashboard.py               # Full multi-page analytics & full-screen chat UI+ â%0â%0â% requirements.txt           # Dashboard dependencies+ â””â”€â”€ run_dashboard.bat          # 1-click launcher for Windows
-
-â””â”€â”€ data,                         # Data store (raw and cleaned)+ â””â”€â”€ raw/                       # Original hackathon datasets (.csv, .json, notes)+" â””â”€â”€ processed/                 # Star-schema cleaned analytical tables (.csv, .parquet)
-+   áIO2%1 dim_customers.csv
-+   â%0â%0â% dim_merchants.csv
-+   áIO2%1 fact_chargebacks.csv
-+   â%0â%0â% fact_transactions.csv
-
-@ eda/                           # Exploratory Data Analysis
-+ â””â”€â”€ README.md                  # EDA notes and investigation log+ â””â”€â”€ track1_upi_fraud_merchant_analytics.ipynb  # Initial EDA notebook
-
-+ â%0â%0â%.env.example                   # Environment variable template (Gemini API key)+ â””â”€â”€ .gitignore                     # Git ignore rules for Python, cache, and secrets+ áIO2%1 README.md                      # Project documentation+ áIO2%1 requirements.txt               # Unified project requirements+ â””â”€â”€ run_dashboard.bat              # Root 1-click launcher for Windows
-
+Risk-Bunny/
+│
+├── DATA/
+│   ├── raw/
+│   └── processed/
+│       ├── dim_customers.csv
+│       ├── dim_merchants.csv
+│       ├── fact_transactions.csv
+│       └── fact_chargebacks.csv
+│
+├── agent/
+│   └── ...
+│
+├── dashboard/
+│   └── app.py
+│
+├── eda/
+│   └── ...
+│
+├── .env.example
+├── requirements.txt
+├── run_dashboard.bat
+└── README.md
 ```
 
+## ⚙️ Installation & Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/Risk-Bunny.git
+
+cd Risk-Bunny
+```
+
+### 2. Create a virtual environment (Optional)
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows**
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS**
+```bash
+source venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+Create a `.env` file in the project root and add your Gemini API key:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+AI-powered functionality requires a valid API key. The rule-based fallback can be used when the AI service is unavailable.
+
+### 5. Run the application
+
+```bash
+python -m streamlit run dashboard/app.py
+```
+
+The application will open in your browser.
+
+## 🎯 Project Objectives
+
+- Improve visibility into UPI transaction patterns.
+- Support the investigation of potentially suspicious transaction activity.
+- Understand customer and merchant transaction relationships.
+- Analyze merchant chargeback behaviour.
+- Make transaction analytics more accessible through natural-language interaction.
+
+## 🔮 Future Improvements
+
+- Advanced graph-based fraud-ring detection.
+- Machine learning-based fraud prediction.
+- Real-time transaction monitoring.
+- Advanced anomaly detection.
+- Improved AI-generated analytical insights.
+- Automated fraud investigation reports.
+
+## 👨‍💻 Project Information
+
+**Project:** Risk-Bunny  
+**Domain:** Data Science, Financial Analytics & AI  
+**Primary Technologies:** Python, DuckDB, Streamlit, Plotly
+
 ---
 
-## ðŸšª Quick Start
-
-1. **Install Dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-2. **Configure API Key (Optional)**
-   ```bash
-   copy .env.example .env
-   ```
-
-3. **Launch the Dashboard**
-   ``bash
-   python -m streamlit run dashboard/app.py
-   ```
-   *Or double-click `run_dashboard.bat` on Windows.*
+*Risk-Bunny — Making transaction intelligence easier to explore.*
