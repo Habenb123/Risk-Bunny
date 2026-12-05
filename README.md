@@ -1,4 +1,4 @@
-# 🐌 Risk Bunny // UPI Fraud Ring & Merchant Analytics
+# Risk Bunny // UPI Fraud Ring & Merchant Analytics
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.40%2B-FF4B4B.svg)](https://streamlit.io/)
@@ -14,28 +14,28 @@ Unabridged enterprise-grade UPI transaction monitoring, fraud ring detection, an
 ` logging & folder architecture
 ```text
 .
-└── agent/                         # Risk Bunny AI Copilot engine & logic+ └── assets/                   # Agent visual assets & avatars+ └── bunny.png
-+ �%0�%0�% __init__.py                # Package initialization+ └── agent.py                   # DuckDB semantic SQL generator & fallback engine+ �%0�%0�% Agent.ipynb                # Agent experimentation and prompt evaluation
+â””â”€â”€ agent/                         # Risk Bunny AI Copilot engine & logic+ â””â”€â”€ assets/                   # Agent visual assets & avatars+ â””â”€â”€ bunny.png
++ â%0â%0â% __init__.py                # Package initialization+ â””â”€â”€ agent.py                   # DuckDB semantic SQL generator & fallback engine+ â%0â%0â% Agent.ipynb                # Agent experimentation and prompt evaluation
 
-└── dashboard/                    # Interactive Streamlit applicationz+ └── assets/                   # UI branding assets+ �%0�%0�% bunny.png
-+ �%0�%0�% app.py                     # Application entry point+ �%0�%0�% dashboard.py               # Full multi-page analytics & full-screen chat UI+ �%0�%0�% requirements.txt           # Dashboard dependencies+ └── run_dashboard.bat          # 1-click launcher for Windows
+â””â”€â”€ dashboard/                    # Interactive Streamlit applicationz+ â””â”€â”€ assets/                   # UI branding assets+ â%0â%0â% bunny.png
++ â%0â%0â% app.py                     # Application entry point+ â%0â%0â% dashboard.py               # Full multi-page analytics & full-screen chat UI+ â%0â%0â% requirements.txt           # Dashboard dependencies+ â””â”€â”€ run_dashboard.bat          # 1-click launcher for Windows
 
-└── data,                         # Data store (raw and cleaned)+ └── raw/                       # Original hackathon datasets (.csv, .json, notes)+" └── processed/                 # Star-schema cleaned analytical tables (.csv, .parquet)
-+   �IO2%1 dim_customers.csv
-+   �%0�%0�% dim_merchants.csv
-+   �IO2%1 fact_chargebacks.csv
-+   �%0�%0�% fact_transactions.csv
+â””â”€â”€ data,                         # Data store (raw and cleaned)+ â””â”€â”€ raw/                       # Original hackathon datasets (.csv, .json, notes)+" â””â”€â”€ processed/                 # Star-schema cleaned analytical tables (.csv, .parquet)
++   áIO2%1 dim_customers.csv
++   â%0â%0â% dim_merchants.csv
++   áIO2%1 fact_chargebacks.csv
++   â%0â%0â% fact_transactions.csv
 
 @ eda/                           # Exploratory Data Analysis
-+ └── README.md                  # EDA notes and investigation log+ └── track1_upi_fraud_merchant_analytics.ipynb  # Initial EDA notebook
++ â””â”€â”€ README.md                  # EDA notes and investigation log+ â””â”€â”€ track1_upi_fraud_merchant_analytics.ipynb  # Initial EDA notebook
 
-+ �%0�%0�%.env.example                   # Environment variable template (Gemini API key)+ └── .gitignore                     # Git ignore rules for Python, cache, and secrets+ �IO2%1 README.md                      # Project documentation+ �IO2%1 requirements.txt               # Unified project requirements+ └── run_dashboard.bat              # Root 1-click launcher for Windows
++ â%0â%0â%.env.example                   # Environment variable template (Gemini API key)+ â””â”€â”€ .gitignore                     # Git ignore rules for Python, cache, and secrets+ áIO2%1 README.md                      # Project documentation+ áIO2%1 requirements.txt               # Unified project requirements+ â””â”€â”€ run_dashboard.bat              # Root 1-click launcher for Windows
 
 ```
 
 ---
 
-## 🚪 Quick Start
+## ðŸšª Quick Start
 
 1. **Install Dependencies**
    ```bash
